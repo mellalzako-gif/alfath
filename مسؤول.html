@@ -1,0 +1,446 @@
+<!-- Save as admin.html -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>لوحة تحكم — مشروع فتية الفتح للمرافقة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="لوحة تحكم محلية لإدارة محتوى مشروع فتية الفتح — تعيين كلمة مرور آمنة، نشر منشورات، رفع صور.">
+<style>
+  :root{
+    --bg:#071124; --card:rgba(255,255,255,0.03); --accent:#00AEEF; --muted:#9aa6b2; --round:12px; --container:1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:"Cairo",sans-serif; background:linear-gradient(180deg,#020617,#071124); color:#eaf6ff; direction:rtl; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--container);margin:14px auto;padding:16px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7B2CBF);display:flex;align-items:center;justify-content:center;font-weight:800;color:#021018}
+  h1{margin:0;font-size:18px}
+  .muted{color:var(--muted);font-size:13px}
+  main{display:grid;grid-template-columns:380px 1fr;gap:16px;align-items:start}
+  .panel{background:var(--card);padding:14px;border-radius:var(--round);border:1px solid rgba(255,255,255,0.02)}
+  label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+  input[type="text"], input[type="password"], textarea, input[type="file"]{width:100%;padding:10px;border-radius:8px;border:none;background:rgba(255,255,255,0.02);color:#eaf6ff;margin-bottom:10px;outline:none;font-size:14px}
+  textarea{min-height:100px;resize:vertical}
+  .row{display:flex;gap:8px}
+  .btn{padding:10px 14px;border-radius:8px;border:none;font-weight:700;cursor:pointer}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),#38c7ff);color:#021018}
+  .btn-muted{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+  .content{display:flex;flex-direction:column;gap:12px}
+  .hero{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:10px;display:flex;align-items:center;justify-content:space-between}
+  .visual{width:220px;height:110px;border-radius:8px;background:linear-gradient(135deg, rgba(123,44,191,0.12), rgba(0,174,239,0.06));display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+  .posts{display:grid;gap:12px}
+  .post{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+  .post img{max-width:100%;border-radius:8px;margin-top:8px}
+  footer{text-align:center;margin-top:14px;color:var(--muted);font-size:13px}
+  @media (max-width:980px){ main{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">ف</div>
+        <div>
+          <h1>لوحة تحكم — مشروع فتية الفتح للمرافقة</h1>
+          <div class="muted">إدارة المنشورات والصور (كل شيء مخزن محليًا على جهازك)</div>
+        </div>
+      </div>
+      <div class="muted">تأكد من إنشاء كلمة مرور قوية أولاً</div>
+    </header>
+
+    <main>
+      <!-- LEFT: admin settings & login -->
+      <aside class="panel" aria-labelledby="admin-title">
+        <h3 id="admin-title">إعداد المسؤول</h3>
+
+        <div id="setup-area">
+          <div class="muted" style="margin-bottom:8px">إن لم تقم بتعيين كلمة مرور المسؤول بعد، استخدم النموذج أدناه لتعيينها. لاحقًا يمكنك تسجيل الدخول بهذا الحساب فقط.</div>
+
+          <label>اسم المستخدم الإداري</label>
+          <input type="text" id="admin-username" placeholder="فتية الفتح" value="فتية الفتح">
+
+          <label>كلمة المرور الإدارية (جديدة)</label>
+          <input type="password" id="admin-password" placeholder="أدخل كلمة مرور قوية">
+
+          <div class="row" style="margin-bottom:8px">
+            <button class="btn btn-primary" id="setAdminBtn">تعيين / تحديث كلمة المرور</button>
+            <button class="btn btn-muted" id="eraseAdminBtn" title="حذف بيانات المسؤول">حذف بيانات المسؤول</button>
+          </div>
+
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.02);margin:10px 0">
+
+          <div class="muted" style="margin-bottom:8px">تسجيل الدخول للمسؤول</div>
+          <label>اسم المستخدم</label>
+          <input type="text" id="login-username" placeholder="اسم المستخدم">
+
+          <label>كلمة المرور</label>
+          <input type="password" id="login-password" placeholder="كلمة المرور">
+
+          <div class="row">
+            <button class="btn btn-primary" id="loginBtn">تسجيل الدخول</button>
+            <button class="btn btn-muted" id="logoutBtn" style="display:none">تسجيل الخروج</button>
+          </div>
+
+          <div id="login-state" class="muted" style="margin-top:8px">حالتك: زائر</div>
+        </div>
+
+        <div id="image-settings" style="display:none;margin-top:12px">
+          <h4 style="margin:6px 0">تخصيص الصور</h4>
+          <label>صورة الواجهة (Hero Image)</label>
+          <input type="file" id="heroUpload" accept="image/*">
+          <label>الخلفية العامة</label>
+          <input type="file" id="bgUpload" accept="image/*">
+          <label>صورة افتراضية للمنشورات (اختياري)</label>
+          <input type="file" id="postImageUpload" accept="image/*">
+
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.02);margin:10px 0">
+
+          <h4 style="margin:6px 0">تصدير / استيراد</h4>
+          <div class="row" style="margin-bottom:10px">
+            <button class="btn btn-muted" id="exportBtn">تصدير JSON</button>
+            <input type="file" id="importFile" accept="application/json" style="display:none">
+            <button class="btn btn-primary" id="importBtn">استيراد JSON</button>
+          </div>
+
+          <div style="margin-top:8px">
+            <button class="btn btn-muted" id="clearAllBtn">مسح كل البيانات المحلية</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: content & publish -->
+      <section class="content">
+        <div class="hero" id="heroSection" style="background-size:cover;background-position:center">
+          <div>
+            <h2 style="margin:0">مشروع فتية الفتح للمرافقة</h2>
+            <div class="muted">من هنا تنشر، ترفع صور، وتخصص مظهر الموقع العام.</div>
+            <div style="margin-top:10px">
+              <button class="btn btn-primary" id="openPublishBtn">نشر منشور جديد</button>
+              <a class="btn btn-muted" href="index.html" style="text-decoration:none;margin-right:8px">معاينة الموقع العام</a>
+            </div>
+          </div>
+          <div class="visual" id="heroPreview">صورة الواجهة</div>
+        </div>
+
+        <!-- Publish panel -->
+        <div id="publishPanel" class="panel" style="display:none">
+          <h3 style="margin-top:0">نشر منشور جديد</h3>
+          <label>عنوان المنشور</label><input type="text" id="newTitle" placeholder="عنوان المنشور">
+          <label>نص المنشور</label><textarea id="newBody" placeholder="نص المنشور..."></textarea>
+          <label>صورة المنشور (اختياري)</label><input type="file" id="newImage" accept="image/*">
+          <div class="row" style="margin-top:8px">
+            <button class="btn btn-primary" id="publishBtn">نشر</button>
+            <button class="btn btn-muted" id="cancelPublishBtn">إلغاء</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 8px 0">آخر المنشورات</h3>
+          <div id="posts" class="posts" aria-live="polite"></div>
+        </div>
+
+        <footer>
+          <div class="muted">© <span id="year"></span> مشروع فتية الفتح — البيانات محلية فقط</div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+<script>
+/* admin.html script
+   - PBKDF2 (WebCrypto) لتخزين هاش آمن في localStorage
+   - عمليات: set admin, login, logout, publish posts, upload images, export/import
+   - لا توجد اختصارات أو طرق لملء كلمة المرور تلقائياً تؤدي لتسجيل الدخول بدون اسم المستخدم
+*/
+
+const STORAGE = {
+  ADMIN: 'fityat_admin_v2',   // stores { username, salt, hash, created }
+  POSTS: 'fityat_posts_v2',
+  HERO: 'fityat_hero_v1',
+  BG: 'fityat_bg_v1',
+  DEFAULT_POST_IMG: 'fityat_default_post_img'
+};
+
+// --- helper: base64 <-> buffer
+function bufToBase64(buf){ return btoa(String.fromCharCode(...new Uint8Array(buf))); }
+function base64ToBuf(b64){ return Uint8Array.from(atob(b64), c=>c.charCodeAt(0)); }
+
+// --- PBKDF2 functions
+async function generateSalt(len=16){
+  const arr = crypto.getRandomValues(new Uint8Array(len)); return bufToBase64(arr);
+}
+async function deriveKey(password, saltBase64, iterations=150000, len=32){
+  const enc = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const saltBuf = base64ToBuf(saltBase64);
+  const derived = await crypto.subtle.deriveBits({ name:'PBKDF2', salt: saltBuf, iterations, hash:'SHA-256' }, keyMaterial, len*8);
+  return bufToBase64(derived);
+}
+
+// --- storage helpers
+function saveAdmin(obj){ localStorage.setItem(STORAGE.ADMIN, JSON.stringify(obj)); }
+function loadAdmin(){ try{ return JSON.parse(localStorage.getItem(STORAGE.ADMIN) || 'null'); }catch(e){return null;} }
+function removeAdmin(){ localStorage.removeItem(STORAGE.ADMIN); }
+function loadPosts(){ try{ return JSON.parse(localStorage.getItem(STORAGE.POSTS) || '[]'); }catch(e){return [];} }
+function savePosts(posts){ localStorage.setItem(STORAGE.POSTS, JSON.stringify(posts)); }
+function saveHero(dataURL){ localStorage.setItem(STORAGE.HERO, dataURL); }
+function loadHero(){ return localStorage.getItem(STORAGE.HERO); }
+function saveBg(dataURL){ localStorage.setItem(STORAGE.BG, dataURL); }
+function loadBg(){ return localStorage.getItem(STORAGE.BG); }
+function saveDefaultPostImg(dataURL){ localStorage.setItem(STORAGE.DEFAULT_POST_IMG, dataURL); }
+function loadDefaultPostImg(){ return localStorage.getItem(STORAGE.DEFAULT_POST_IMG); }
+
+// --- UI refs
+const setAdminBtn = document.getElementById('setAdminBtn');
+const eraseAdminBtn = document.getElementById('eraseAdminBtn');
+const adminUsernameInput = document.getElementById('admin-username');
+const adminPasswordInput = document.getElementById('admin-password');
+const loginBtn = document.getElementById('loginBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+const loginUserInput = document.getElementById('login-username');
+const loginPassInput = document.getElementById('login-password');
+const loginState = document.getElementById('login-state');
+const imageSettings = document.getElementById('image-settings');
+const heroUpload = document.getElementById('heroUpload');
+const bgUpload = document.getElementById('bgUpload');
+const postImageUpload = document.getElementById('postImageUpload');
+const exportBtn = document.getElementById('exportBtn');
+const importBtn = document.getElementById('importBtn');
+const importFile = document.getElementById('importFile');
+const clearAllBtn = document.getElementById('clearAllBtn');
+const postsContainer = document.getElementById('posts');
+const publishPanel = document.getElementById('publishPanel');
+const openPublishBtn = document.getElementById('openPublishBtn');
+const publishBtn = document.getElementById('publishBtn');
+const cancelPublishBtn = document.getElementById('cancelPublishBtn');
+const newTitle = document.getElementById('newTitle');
+const newBody = document.getElementById('newBody');
+const newImage = document.getElementById('newImage');
+const heroPreview = document.getElementById('heroPreview');
+const heroSection = document.getElementById('heroSection');
+const yearSpan = document.getElementById('year');
+
+// notification small
+function notify(msg, type='info'){
+  const color = type==='error' ? '#ff6b6b' : (type==='success' ? '#4ade80' : '#60a5fa');
+  const tip = document.createElement('div');
+  tip.textContent = msg;
+  tip.style.position='fixed';
+  tip.style[document.dir==='rtl'?'right':'left']='18px';
+  tip.style.bottom='18px';
+  tip.style.padding='10px 14px';
+  tip.style.background=color;
+  tip.style.color='#021018';
+  tip.style.borderRadius='8px';
+  tip.style.zIndex=9999;
+  document.body.appendChild(tip);
+  setTimeout(()=>tip.remove(),2800);
+}
+
+// init year
+yearSpan.textContent = new Date().getFullYear();
+
+// init UI state
+function isLoggedIn(){ try{ const s=JSON.parse(localStorage.getItem('fityat_session_v2')||'null'); return s && s.isAdmin; }catch(e){return false;} }
+function setSession(username){ localStorage.setItem('fityat_session_v2', JSON.stringify({ username, isAdmin:true, ts:Date.now() })); }
+function clearSession(){ localStorage.removeItem('fityat_session_v2'); }
+
+// update UI based on session
+function updateUIForAuth(){
+  const logged = isLoggedIn();
+  if(logged){
+    imageSettings.style.display='block';
+    publishPanel.style.display='block';
+    loginBtn.style.display='none';
+    logoutBtn.style.display='inline-block';
+    loginUserInput.value = '';
+    loginPassInput.value = '';
+    loginState.textContent = 'حالتك: مسؤول (مسجل الدخول)';
+    // refresh posts & hero preview
+    renderPosts();
+    applyHeroAndBg();
+  } else {
+    imageSettings.style.display='none';
+    publishPanel.style.display='none';
+    loginBtn.style.display='inline-block';
+    logoutBtn.style.display='none';
+    loginState.textContent = 'حالتك: زائر';
+  }
+}
+
+// initial render
+renderPosts();
+applyHeroAndBg();
+updateUIForAuth();
+
+// --- Set/update admin (hashing)
+setAdminBtn.addEventListener('click', async ()=>{
+  const username = (adminUsernameInput.value || 'فتية الفتح').trim();
+  const password = adminPasswordInput.value;
+  if(!password || password.length < 6){ notify('يرجى إدخال كلمة مرور قوية (6 محارف على الأقل)', 'error'); return; }
+  notify('جاري إنشاء هاش آمن لكلمة المرور...', 'info');
+  const salt = await generateSalt(16);
+  const hash = await deriveKey(password, salt, 150000, 32);
+  saveAdmin({ username, salt, hash, created: Date.now() });
+  adminPasswordInput.value = '';
+  notify('تم تعيين/تحديث كلمة مرور المسؤول محليًا', 'success');
+});
+
+// erase admin
+eraseAdminBtn.addEventListener('click', ()=>{
+  if(!confirm('هل تريد حذف بيانات المسؤول المخزنة محليًا؟ سيُطلب تعيين كلمة مرور جديدة لاحقًا.')) return;
+  removeAdmin();
+  notify('تم حذف بيانات المسؤول محليًا', 'success');
+  updateUIForAuth();
+});
+
+// login (requires username + password)
+loginBtn.addEventListener('click', async ()=>{
+  const username = (loginUserInput.value || '').trim();
+  const password = loginPassInput.value;
+  if(!username || !password){ notify('يرجى إدخال اسم المستخدم وكلمة المرور', 'error'); return; }
+  const admin = loadAdmin();
+  if(!admin){ notify('لم يتم تعيين كلمة مرور مسؤول بعد — استخدم "تعيين/تحديث كلمة المرور" أولاً', 'error'); return; }
+  // username must match exactly
+  if(username !== admin.username){ notify('اسم المستخدم غير صحيح', 'error'); return; }
+  const candidateHash = await deriveKey(password, admin.salt, 150000, 32);
+  if(candidateHash === admin.hash){
+    setSession(username);
+    notify('تم تسجيل الدخول بنجاح', 'success');
+    updateUIForAuth();
+  } else {
+    notify('كلمة المرور غير صحيحة', 'error');
+  }
+});
+
+// logout
+logoutBtn.addEventListener('click', ()=>{ clearSession(); updateUIForAuth(); notify('تم تسجيل الخروج', 'info'); });
+
+// image uploads
+function handleImageFile(file, cb){
+  if(!file) return;
+  const allowed = ['image/png','image/jpeg','image/webp','image/gif'];
+  if(!allowed.includes(file.type)){ notify('نوع ملف غير مدعوم. استخدم PNG, JPG, WEBP, GIF', 'error'); return; }
+  const fr = new FileReader();
+  fr.onload = ()=> cb(fr.result);
+  fr.readAsDataURL(file);
+}
+
+heroUpload.addEventListener('change', (e)=>{ if(!isLoggedIn()){ notify('تحتاج تسجيل الدخول كمـسؤول للقيام بهذه العملية', 'error'); return; } const f=e.target.files[0]; handleImageFile(f, (d)=>{ saveHero(d); applyHeroAndBg(); notify('تم تحديث صورة الواجهة', 'success'); }); });
+bgUpload.addEventListener('change', (e)=>{ if(!isLoggedIn()){ notify('تحتاج تسجيل الدخول كمـسؤول للقيام بهذه العملية', 'error'); return; } const f=e.target.files[0]; handleImageFile(f, (d)=>{ saveBg(d); applyHeroAndBg(); notify('تم تحديث الخلفية العامة', 'success'); }); });
+postImageUpload.addEventListener('change', (e)=>{ const f=e.target.files[0]; handleImageFile(f, (d)=>{ saveDefaultPostImg(d); notify('تم تعيين صورة افتراضية للمنشورات', 'success'); }); });
+
+// publish flow
+openPublishBtn.addEventListener('click', ()=>{ if(!isLoggedIn()){ notify('تسجيل الدخول مطلوب للنشر', 'error'); return; } publishPanel.style.display='block'; publishPanel.scrollIntoView({behavior:'smooth'}); });
+cancelPublishBtn.addEventListener('click', ()=>{ publishPanel.style.display='none'; newTitle.value=''; newBody.value=''; newImage.value=''; });
+
+publishBtn.addEventListener('click', ()=>{
+  if(!isLoggedIn()){ notify('تسجيل الدخول مطلوب للنشر', 'error'); return; }
+  const title = (newTitle.value||'').trim(); const body = (newBody.value||'').trim();
+  if(!title || !body){ notify('الرجاء إدخال عنوان ونص المنشور', 'error'); return; }
+  const file = newImage.files && newImage.files[0];
+  if(file){
+    handleImageFile(file, (dataURL)=>{ pushPost({ title, body, img:dataURL, ts: Date.now() }); newTitle.value=''; newBody.value=''; newImage.value=''; publishPanel.style.display='none'; notify('تم نشر المنشور مع الصورة', 'success'); });
+  } else {
+    const defaultImg = loadDefaultPostImg() || null;
+    pushPost({ title, body, img: defaultImg, ts: Date.now() });
+    newTitle.value=''; newBody.value=''; publishPanel.style.display='none';
+    notify('تم نشر المنشور', 'success');
+  }
+});
+
+function pushPost(post){
+  const posts = loadPosts();
+  posts.push(post);
+  savePosts(posts);
+  renderPosts();
+}
+
+// render posts
+function renderPosts(){
+  const posts = loadPosts().slice().reverse();
+  postsContainer.innerHTML = '';
+  if(posts.length === 0){
+    postsContainer.innerHTML = '<div class="post"><h4>لا توجد منشورات بعد</h4><div class="muted">استخدم لوحة النشر لإضافة منشور.</div></div>';
+    return;
+  }
+  posts.forEach(p=>{
+    const el = document.createElement('div'); el.className='post';
+    const h = document.createElement('h4'); h.textContent = p.title;
+    const d = document.createElement('div'); d.className='muted'; d.textContent = new Date(p.ts).toLocaleString('ar-EG');
+    const b = document.createElement('p'); b.textContent = p.body;
+    el.appendChild(h); el.appendChild(d); el.appendChild(b);
+    if(p.img){ const imgEl = document.createElement('img'); imgEl.src = p.img; el.appendChild(imgEl); }
+    postsContainer.appendChild(el);
+  });
+}
+
+// apply hero/background from storage
+function applyHeroAndBg(){
+  const hero = loadHero(); const bg = loadBg();
+  if(hero){ heroPreview.style.backgroundImage = `url(${hero})`; heroPreview.textContent=''; heroSection.style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.12)), url(${hero})`; heroSection.style.backgroundSize='cover'; heroSection.style.backgroundPosition='center'; } else { heroPreview.style.backgroundImage='none'; heroPreview.textContent='صورة الواجهة'; heroSection.style.backgroundImage='none'; }
+  if(bg){ document.body.style.backgroundImage = `url(${bg})`; document.body.style.backgroundSize='cover'; document.body.style.backgroundPosition='center'; } else { document.body.style.backgroundImage = ''; }
+}
+
+// export (posts + hero + bg + default post img) — intentionally NOT exporting admin credentials
+exportBtn.addEventListener('click', ()=>{
+  const data = { posts: loadPosts(), hero: loadHero(), bg: loadBg(), defaultPostImg: loadDefaultPostImg() || null };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'fityat_export.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  notify('تم تصدير البيانات (بدون بيانات كلمة المرور)', 'success');
+});
+
+// import
+importBtn.addEventListener('click', ()=> importFile.click());
+importFile.addEventListener('change', (e)=>{
+  const f = e.target.files[0]; if(!f) return;
+  const fr = new FileReader();
+  fr.onload = ()=>{
+    try{
+      const data = JSON.parse(fr.result);
+      if(Array.isArray(data.posts)) savePosts(data.posts);
+      if(data.hero) saveHero(data.hero);
+      if(data.bg) saveBg(data.bg);
+      if(data.defaultPostImg) saveDefaultPostImg(data.defaultPostImg);
+      renderPosts(); applyHeroAndBg();
+      notify('تم استيراد البيانات بنجاح', 'success');
+    }catch(err){ notify('ملف استيراد غير صالح', 'error'); }
+  };
+  fr.readAsText(f);
+});
+
+// clear all data (posts/images) but keep admin unless confirmed
+clearAllBtn.addEventListener('click', ()=>{
+  if(!confirm('تحذير: سيتم مسح كافة المنشورات والإعدادات (الصور) المخزنة محليًا. هل تريد المتابعة؟')) return;
+  localStorage.removeItem(STORAGE.POSTS);
+  localStorage.removeItem(STORAGE.HERO);
+  localStorage.removeItem(STORAGE.BG);
+  localStorage.removeItem(STORAGE.DEFAULT_POST_IMG);
+  renderPosts(); applyHeroAndBg();
+  notify('تم مسح البيانات المحلية (باستثناء بيانات المسؤول)', 'success');
+});
+
+// keyboard shortcuts removed to avoid accidental login
+// no auto-fill shortcuts provided
+
+// Accessibility: allow Enter to submit login form
+loginPassInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter') loginBtn.click(); });
+
+// ensure UI reflects current admin state (if admin exists but not logged in)
+(function init(){
+  const admin = loadAdmin();
+  if(!admin) loginState.textContent = 'لم يتم تعيين كلمة مرور المسؤول بعد — أنشئها عبر أعلى النموذج.';
+  else loginState.textContent = 'أدخل بيانات المسؤول لتسجيل الدخول.';
+  updateUIForAuth();
+})();
+
+</script>
+</body>
+</html>
